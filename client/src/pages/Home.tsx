@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 type Category = { id: number; name: string };
 type Product = { id: number; name: string; imageUrl: string; categoryId: number | null };
@@ -390,10 +390,9 @@ export default function Home() {
             <span className="brand-name">{store.settings.siteName || EMPTY_SETTINGS.siteName}</span>
           </div>
           {!adminMode && (
-            <button className="cart-nav-button" type="button" onClick={() => { setOrderError(""); setOrderNotice(""); setCartOpen(true); }} aria-label={`السلة، ${cartCount} منتج`}>
-              <ShoppingCart aria-hidden="true" size={21} strokeWidth={2.3} />
-              <span>السلة</span>
-              <span className="cart-count">{cartCount}</span>
+            <button className="cart-nav-button" type="button" onClick={() => { setOrderError(""); setOrderNotice(""); setCartOpen(true); }} aria-label={`السلة، ${cartCount} قطعة`} title="السلة">
+              <img className="cart-nav-icon" src="/shopping-basket.png" alt="" />
+              <span className="cart-count" aria-hidden="true">{cartCount}</span>
             </button>
           )}
         </div>
