@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
@@ -28,12 +28,19 @@ export const adminSessions = mysqlTable("store_admin_sessions", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const categories = mysqlTable("store_categories", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => [index("store_categories_name_idx").on(table.name)]);
+
 export const products = mysqlTable("store_products", {
   id: int("id").autoincrement().primaryKey(),
   name: varchar("name", { length: 120 }).notNull(),
   imageUrl: varchar("image_url", { length: 700 }).notNull(),
+  categoryId: int("category_id"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, table => [index("store_products_category_idx").on(table.categoryId)]);
 
 export const promotions = mysqlTable("store_promotions", {
   id: int("id").autoincrement().primaryKey(),
@@ -42,5 +49,33 @@ export const promotions = mysqlTable("store_promotions", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const storeSettings = mysqlTable("store_settings", {
+  id: int("id").primaryKey(),
+  siteName: varchar("site_name", { length: 120 }).notNull(),
+  logoUrl: varchar("logo_url", { length: 700 }).notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export const orders = mysqlTable("store_orders", {
+  id: int("id").autoincrement().primaryKey(),
+  customerName: varchar("customer_name", { length: 120 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 40 }).notNull(),
+  deliveryAddress: text("delivery_address").notNull(),
+  status: mysqlEnum("status", ["received", "in_transit", "delivered"]).default("received").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => [
+  index("store_orders_created_idx").on(table.createdAt),
+  index("store_orders_status_idx").on(table.status),
+]);
+
+export const orderItems = mysqlTable("store_order_items", {
+  id: int("id").autoincrement().primaryKey(),
+  orderId: int("order_id").notNull(),
+  productId: int("product_id"),
+  productName: varchar("product_name", { length: 120 }).notNull(),
+  quantity: int("quantity").notNull(),
+}, table => [index("store_order_items_order_idx").on(table.orderId)]);
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+export type StoreOrderStatus = typeof orders.$inferSelect.status;

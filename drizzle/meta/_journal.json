@@ -15,6 +15,13 @@
       "when": 1796837980442,
       "tag": "0001_gigantic_absorbing_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796841326593,
+      "tag": "0002_storefront_management_orders",
+      "breakpoints": true
     }
   ]
 }
