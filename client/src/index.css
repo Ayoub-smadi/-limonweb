@@ -8,7 +8,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --forest: #497d15;
-  --ink: #080a07;
+  --ink: #012C22;
   --line: #e1e5dc;
   --muted: #646a60;
 }
@@ -40,11 +40,14 @@ a { color: var(--forest); }
 .store-sections { display: grid; gap: 38px; }
 .store-category-title { margin: 0 0 18px; padding-right: 13px; border-right: 4px solid var(--forest); color: #1b2116; font-size: 24px; line-height: 1.5; }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.product-card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #080a07; border-radius: 5px; background: #fff; }
-.product-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f8f9f6; }
-.product-name { flex: 1; margin: 0; padding: 14px 15px 8px; color: #171914; font-size: 16px; font-weight: 700; line-height: 1.5; }
-.add-to-cart-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin: 8px 12px 12px; padding: 8px 12px; border: 1px solid var(--forest); border-radius: 4px; color: var(--forest); background: #fff; font-size: 13px; font-weight: 700; }
-.add-to-cart-button:hover { color: #fff; background: var(--forest); }
+.product-card { position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e1e8d9; border-radius: 18px; background: linear-gradient(180deg, #fff 0%, #fbfdf8 100%); box-shadow: 0 8px 22px rgba(35, 58, 22, .08); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.product-card::before { content: ""; position: absolute; z-index: 1; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #b6d572; box-shadow: 0 0 0 5px rgba(182, 213, 114, .22); pointer-events: none; }
+.product-card:hover { transform: translateY(-6px); border-color: #b7cf8d; box-shadow: 0 16px 30px rgba(35, 58, 22, .15); }
+.product-image { display: block; width: calc(100% - 16px); aspect-ratio: 1 / 1; margin: 8px; border-radius: 13px; object-fit: cover; background: #f1f5ed; transition: transform .3s ease, filter .3s ease; }
+.product-card:hover .product-image { transform: scale(1.025); filter: saturate(1.06); }
+.product-name { flex: 1; margin: 0; padding: 14px 17px 8px; color: #171914; font-size: 18px; font-weight: 800; line-height: 1.5; }
+.add-to-cart-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin: 8px 14px 14px; padding: 8px 12px; border: 1px solid #91b85c; border-radius: 12px; color: var(--forest); background: #f4f8ef; font-size: 13px; font-weight: 800; transition: color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease; }
+.add-to-cart-button:hover { color: #fff; background: var(--forest); box-shadow: 0 7px 14px rgba(73, 125, 21, .2); transform: translateY(-1px); }
 .empty-state { min-height: 210px; display: grid; place-items: center; padding: 28px; color: #5d6258; text-align: center; }
 .compact-empty { min-height: 110px; }
 .site-footer { min-height: 56px; display: flex; align-items: center; justify-content: center; padding: 12px 20px; border-top: 3px solid var(--forest); color: #fff; background: var(--ink); font-size: 13px; }
@@ -149,8 +152,11 @@ a { color: var(--forest); }
   .page-content { padding: 22px 0 42px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .store-category-title { margin-bottom: 13px; font-size: 21px; }
+  .product-card { border-radius: 14px; }
+  .product-card::before { top: 9px; right: 9px; width: 7px; height: 7px; box-shadow: 0 0 0 4px rgba(182, 213, 114, .22); }
+  .product-image { width: calc(100% - 12px); margin: 6px; border-radius: 10px; }
   .product-name { padding: 11px 12px 6px; font-size: 14px; }
-  .add-to-cart-button { min-height: 39px; margin: 7px 9px 9px; padding: 7px; font-size: 12px; }
+  .add-to-cart-button { min-height: 40px; margin: 7px 9px 9px; padding: 7px; border-radius: 10px; font-size: 12px; }
   .dashboard-heading { align-items: flex-start; }
   .dashboard-heading h1, .auth-card h1 { font-size: 20px; }
   .auth-card { margin: 5px auto; padding: 22px 18px; }
